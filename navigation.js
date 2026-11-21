@@ -32,25 +32,6 @@ const cancerTypeSections = [
       ["Vaginal Cancer", "information.html?topic=vaginal-cancer"],
       ["Vulvar Cancer", "information.html?topic=vulvar-cancer"]
     ]
-  },
-  {
-    title: "Common Cancers",
-    items: [
-      ["Bladder Cancer", "information.html?topic=bladder-cancer"],
-      ["Breast Cancer", "information.html?topic=breast-cancer"],
-      ["Colorectal Cancer", "information.html?topic=colorectal-cancer"],
-      ["Kidney Cancer", "information.html?topic=kidney-cancer"],
-      ["Lung Cancer", "information.html?topic=lung-cancer"],
-      ["Lymphoma", "information.html?topic=lymphoma"],
-      ["Pancreatic Cancer", "information.html?topic=pancreatic-cancer"],
-      ["Prostate Cancer", "information.html?topic=prostate-cancer"],
-      ["Skin Cancer", "information.html?topic=skin-cancer"],
-      ["Uterine Cancer", "information.html?topic=uterine-cancer"]
-    ]
-  },
-  {
-    title: "A-Z List of Cancer",
-    href: "cancer-types.html#cancer-az"
   }
 ];
 
@@ -84,7 +65,7 @@ if (siteHeader && !siteHeader.querySelector(".header-contact-strip")) {
       <div class="header-contact-details">
         <a href="tel:+263242575928">+263 242 575928</a>
         <span class="header-contact-divider" aria-hidden="true"></span>
-        <a href="mailto:info@gcfz.org">info@gcfz.org</a>
+        <a href="mailto:info@gcfz.org.zw">info@gcfz.org.zw</a>
         <span class="header-contact-divider" aria-hidden="true"></span>
         <span>Awareness. Screening. Support.</span>
       </div>
@@ -102,7 +83,7 @@ if (window.location.pathname.endsWith("news-events.html")) {
         <p class="events-intro">Join the Gynaecological Cancer Foundation Zimbabwe for a morning of golf, connection and fundraising during Uterine Cancer Awareness Month.</p>
         <div class="event-feature">
           <a class="event-poster" href="assets/images/putts-for-peaches-2027.jpg?v=20260918-1" target="_blank" aria-label="Open the Putts for Peaches event poster"><img src="assets/images/putts-for-peaches-2027.jpg?v=20260918-1" alt="Putts for Peaches ladies golf day poster"></a>
-          <div class="event-details"><dl><div><dt>Date</dt><dd>12 June 2027</dd></div><div><dt>Time</dt><dd>Tee-off at 8:00am</dd></div><div><dt>Venue</dt><dd>Royal Harare Golf Club, Harare, Zimbabwe</dd></div><div><dt>Format</dt><dd>Four-ball teams</dd></div><div><dt>Entry</dt><dd>US$400 per team, including green fees, goodie bag and lunch</dd></div><div><dt>Dress code</dt><dd>A pop of peach</dd></div></dl><p>Golf, lunch, drinks, prizes and a girls' day out in support of uterine cancer awareness. Spaces are limited.</p><a class="button primary" href="mailto:info@gcfz.org?subject=Putts%20for%20Peaches%20registration">Register your team</a></div>
+          <div class="event-details"><dl><div><dt>Date</dt><dd>12 June 2027</dd></div><div><dt>Time</dt><dd>Tee-off at 8:00am</dd></div><div><dt>Venue</dt><dd>Royal Harare Golf Club, Harare, Zimbabwe</dd></div><div><dt>Format</dt><dd>Four-ball teams</dd></div><div><dt>Entry</dt><dd>US$400 per team, including green fees, goodie bag and lunch</dd></div><div><dt>Dress code</dt><dd>A pop of peach</dd></div></dl><p>Golf, lunch, drinks, prizes and a girls' day out in support of uterine cancer awareness. Spaces are limited.</p><a class="button primary" href="mailto:info@gcfz.org.zw?subject=Putts%20for%20Peaches%20registration">Register your team</a></div>
         </div>
       </section>`);
   }
@@ -212,3 +193,31 @@ if (cancerTypesLink && !cancerTypesLink.parentElement.querySelector(".dropdown-m
 
   parent.appendChild(menu);
 }
+
+// Forms open a prepared email; no message is sent until the visitor sends it.
+for (const form of document.querySelectorAll(".contact-form, .signup-form")) {
+  const signup = form.classList.contains("signup-form");
+  const note = document.createElement("p");
+  note.textContent = "This opens your email app with a draft for you to send.";
+  form.appendChild(note);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = signup ? "Email updates request" : "Website contact enquiry";
+    const body = signup
+      ? `Please add me to your email updates.\n\nName: ${data.get("first_name")} ${data.get("surname")}\nEmail: ${data.get("email")}`
+      : `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`;
+    window.location.href = `mailto:info@gcfz.org.zw?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+for (const form of document.querySelectorAll(".site-search")) {
+  form.action = "search.html";
+  form.method = "get";
+  form.querySelector('input[type="search"]').name = "q";
+  form.querySelector('input[type="search"]').required = true;
+}
+// Social profile URLs have not yet been supplied.
+document.querySelectorAll('.footer-social').forEach((element) => element.remove());
+document.querySelectorAll('.footer-policies a').forEach((link) => {
+  if (link.textContent.trim() === 'Privacy statement') link.remove();
+});

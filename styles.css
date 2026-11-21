@@ -391,12 +391,12 @@ img {
 }
 
 .home-header .cancer-types-menu {
-  position: fixed;
-  top: 215px;
-  right: max(16px, calc((100vw - 820px) / 2));
-  left: max(16px, calc((100vw - 820px) / 2));
+  position: absolute;
+  top: 100%;
+  right: auto;
+  left: 0;
   display: grid;
-  grid-template-columns: minmax(190px, 0.85fr) minmax(360px, 1.5fr) minmax(170px, 0.7fr);
+  grid-template-columns: 1fr;
   gap: 0;
   width: auto;
   padding: 0;
@@ -3154,9 +3154,9 @@ body {
 }
 
 .home-header .cancer-types-menu {
-  right: max(16px, calc((100vw - 920px) / 2));
-  left: max(16px, calc((100vw - 920px) / 2));
-  width: auto;
+  right: auto;
+  left: 0;
+  width: 300px;
 }
 
 .cancer-types-menu a {
@@ -3819,3 +3819,22 @@ body {
     border-radius: 0;
   }
 }
+
+.contact-section .contact-form p { color: var(--ink); font-size: 0.9rem; margin: 0; }
+#search-results { display: grid; gap: 12px; margin-top: 20px; }
+#search-query { max-width: 100%; padding: 10px; font: inherit; }
+
+/* Keep the language choices and cervical cancer information open and easy to scan. */
+.language-switcher { position: static; display: block; width: auto; margin: 0 0 24px; padding: 0; border: 0; background: transparent; }
+.language-switcher > div { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.language-switcher button { min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--purple-dark); font-size: .95rem; }
+.language-switcher button:hover, .language-switcher button:focus-visible, .language-switcher button.active { background: transparent; color: var(--purple-dark); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.language-switcher button:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+.cervical-figure { border: 0; }
+.cervical-figure figcaption { padding: 12px 0 0; border: 0; }
+.cervical-type-grid { display: block; }
+.cervical-type-grid article { padding: 0; margin: 0 0 24px; border: 0; background: transparent; }
+.cervical-topic-list { border: 0; }
+.cervical-topic-list section { display: block; padding: 0; margin: 0 0 28px; border: 0; }
+.cervical-topic-list h3 { margin-bottom: 8px; }
+.cervical-care-note { padding: 0; border: 0; background: transparent; }

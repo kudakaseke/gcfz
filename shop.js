@@ -1,4 +1,8 @@
-const cart = JSON.parse(localStorage.getItem("gcfz-shop-cart") || "[]");
+let cart = [];
+try {
+  const savedCart = JSON.parse(localStorage.getItem("gcfz-shop-cart") || "[]");
+  if (Array.isArray(savedCart)) cart = savedCart.filter((item) => item && typeof item.name === "string" && typeof item.size === "string" && Number.isFinite(item.price) && Number.isInteger(item.quantity) && item.quantity > 0);
+} catch (error) { /* Start with an empty cart if storage is unavailable or invalid. */ }
 const cartPanel = document.getElementById("shop-cart");
 const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
@@ -6,7 +10,11 @@ const cartTotal = document.getElementById("cart-total");
 const checkoutLink = document.querySelector(".checkout-link");
 
 function saveCart() {
-  localStorage.setItem("gcfz-shop-cart", JSON.stringify(cart));
+  try { localStorage.setItem("gcfz-shop-cart", JSON.stringify(cart)); } catch (error) { /* The cart remains available for this visit. */ }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 }
 
 function renderCart() {
@@ -17,10 +25,10 @@ function renderCart() {
   if (!cart.length) {
     cartItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
   } else {
-    cartItems.innerHTML = cart.map((item, index) => `<div class="cart-item"><div><strong>${item.name}</strong><span>${item.size} · US$${item.price}</span></div><div class="quantity-control"><button type="button" data-action="decrease" data-index="${index}" aria-label="Reduce ${item.name} quantity">−</button><span>${item.quantity}</span><button type="button" data-action="increase" data-index="${index}" aria-label="Increase ${item.name} quantity">+</button></div></div>`).join("");
+    cartItems.innerHTML = cart.map((item, index) => `<div class="cart-item"><div><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.size)} · US$${item.price}</span></div><div class="quantity-control"><button type="button" data-action="decrease" data-index="${index}" aria-label="Reduce ${escapeHtml(item.name)} quantity">−</button><span>${item.quantity}</span><button type="button" data-action="increase" data-index="${index}" aria-label="Increase ${escapeHtml(item.name)} quantity">+</button></div></div>`).join("");
   }
-  const orderLines = cart.map((item) => `${item.quantity} x ${item.name} (${item.size}) - US$${item.price * item.quantity}`).join("%0D%0A");
-  checkoutLink.href = `mailto:info@gcfz.org?subject=GCFZ%20shop%20order&body=Hello%20GCFZ,%0D%0A%0D%0AI%20would%20like%20to%20order:%0D%0A${encodeURIComponent(orderLines).replaceAll("%250D%250A", "%0D%0A")}%0D%0A%0D%0ATotal:%20US$${total}`;
+  const orderLines = cart.map((item) => `${item.quantity} x ${item.name} (${item.size}) - US$${item.price * item.quantity}`).join("\r\n");
+  checkoutLink.href = `mailto:info@gcfz.org.zw?subject=GCFZ%20shop%20order&body=Hello%20GCFZ,%0D%0A%0D%0AI%20would%20like%20to%20order:%0D%0A${encodeURIComponent(orderLines)}%0D%0A%0D%0ATotal:%20US$${total}`;
   checkoutLink.classList.toggle("disabled", !cart.length);
   saveCart();
 }
