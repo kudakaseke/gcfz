@@ -3838,3 +3838,23 @@ body {
 .cervical-topic-list section { display: block; padding: 0; margin: 0 0 28px; border: 0; }
 .cervical-topic-list h3 { margin-bottom: 8px; }
 .cervical-care-note { padding: 0; border: 0; background: transparent; }
+
+/* Home page layout for narrow screens. */
+@media (max-width: 760px) {
+  .home-page .brand-row { gap: 10px; }
+  .home-page .brand-row .brand { flex: 1 1 auto; min-width: 0; gap: 8px; }
+  .home-page .brand-row .brand img { flex: 0 0 44px; width: 44px; height: 44px; }
+  .home-page .brand-text { min-width: 0; }
+  .home-page .brand-row .brand-text strong { font-size: clamp(.7rem, 3vw, .88rem); overflow-wrap: anywhere; }
+  .home-page .header-donate { flex: 0 0 auto; padding-inline: 10px; }
+  .home-page .menu-button { flex: 0 0 44px; min-height: 44px; }
+  .home-page .nav-links { max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; }
+  .home-page .home-visual { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-height: 0; padding: 0; }
+  .home-page .home-visual > img { height: clamp(150px, 48vw, 260px); }
+  .home-page .home-message { position: static; grid-column: 1 / -1; width: auto; margin: 0 14px 24px; padding: 22px 18px; transform: none; }
+  .home-page .home-message h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .home-page .home-message .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .home-page .home-message .hero-actions .button { flex: 1 1 180px; text-align: center; }
+  .home-page .audience-card { height: auto; }
+  .home-page .audience-content { padding: 22px 18px; }
+}
